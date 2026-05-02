@@ -5,10 +5,12 @@ import RecommendationCard from './components/RecommendationCard'
 export default function App() {
   const [results, setResults] = useState(null)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
   const [formKey, setFormKey] = useState(0)
 
   async function handleSearch(formData) {
     setLoading(true)
+    setError(null)
     try {
       const res = await fetch('/api/activities', {
         method: 'POST',
@@ -16,9 +18,13 @@ export default function App() {
         body: JSON.stringify(formData)
       })
       const data = await res.json()
+      if (!res.ok) {
+        setError(data.error || 'Something went wrong. Please try again.')
+        return
+      }
       setResults(data.recommendations)
     } catch (err) {
-      console.error('Search failed:', err)
+      setError('Could not reach the server. Make sure it is running on port 3001.')
     } finally {
       setLoading(false)
     }
@@ -26,6 +32,7 @@ export default function App() {
 
   function handleNewSearch() {
     setResults(null)
+    setError(null)
     setFormKey(k => k + 1)
   }
 
@@ -76,7 +83,14 @@ export default function App() {
             </>
           )}
 
-          {!loading && !results && (
+          {!loading && error && (
+            <div className="error-state">
+              <span>⚠️</span>
+              <p>{error}</p>
+            </div>
+          )}
+
+          {!loading && !results && !error && (
             <div className="empty-state">
               <span>🗺️</span>
               <p>Fill in your family details and click <strong>Search Activities</strong> to get personalized recommendations.</p>

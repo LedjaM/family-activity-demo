@@ -378,6 +378,28 @@ body {
   color: #64748b;
 }
 
+/* ── Error state ── */
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 32px;
+  text-align: center;
+  gap: 12px;
+}
+
+.error-state span {
+  font-size: 48px;
+}
+
+.error-state p {
+  font-size: 15px;
+  color: #dc2626;
+  max-width: 360px;
+  line-height: 1.65;
+}
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .main {

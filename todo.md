@@ -36,22 +36,22 @@
 # Milestone 2 — Todo
 
 ## Setup
-- [ ] Install Anthropic SDK in `server/` (`npm install @anthropic-ai/sdk`)
-- [ ] Create `.env` file in `server/` with `ANTHROPIC_API_KEY=your-key-here`
-- [ ] Install `dotenv` and load it at the top of `server/index.js`
+- [x] Install Anthropic SDK in `server/` (`npm install @anthropic-ai/sdk`)
+- [x] Create `.env` file in `server/` with `ANTHROPIC_API_KEY=your-key-here`
+- [x] Install `dotenv` and load it at the top of `server/index.js`
 
 ## Express — Claude Integration
-- [ ] Replace dummy data in `POST /api/activities` with a real Claude API call
-- [ ] Build the user message by filling in the template from `prompt.md` with the request body fields
-- [ ] Add the system prompt from `prompt.md` to the API call
-- [ ] Enable the web search tool (`web_search_20250305`) with `max_uses: 5`
-- [ ] Pass `user_location` (city from input) to the web search tool
-- [ ] Parse Claude's response and return it as `{ recommendations }` JSON
+- [x] Replace dummy data in `POST /api/activities` with a real Claude API call
+- [x] Build the user message by filling in the template from `prompt.md` with the request body fields
+- [x] Add the system prompt from `prompt.md` to the API call
+- [x] Enable the web search tool (`web_search_20250305`) with `max_uses: 5`
+- [x] Pass `user_location` (city from input) to the web search tool
+- [x] Parse Claude's response and return it as `{ recommendations }` JSON
 
 ## React — Citations
-- [ ] Update `RecommendationCard` to display the source citation link when present
-- [ ] Style the citation link (small, muted, links to source URL)
+- [x] Update `RecommendationCard` to display the source citation link when present
+- [x] Style the citation link (small, muted, links to source URL)
 
 ## Done When
-- [ ] Real family inputs return 5 grounded, location-relevant recommendations
-- [ ] Each card shows a source citation from web search results
+- [x] Real family inputs return 5 grounded, location-relevant recommendations
+- [x] Each card shows a source citation from web search results
